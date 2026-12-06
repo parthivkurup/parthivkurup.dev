@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/content/site";
 
 export function Footer() {
@@ -7,6 +8,11 @@ export function Footer() {
         {site.domain ?? "localhost"}
       </p>
       <ul className="flex gap-5">
+        <li>
+          <Link href="/privacy/" className="transition-colors hover:text-fg">
+            Privacy
+          </Link>
+        </li>
         {site.links.map((l) => (
           <li key={l.href}>
             <a href={l.href} target="_blank" rel="noreferrer" className="transition-colors hover:text-fg">
