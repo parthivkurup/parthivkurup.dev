@@ -18,7 +18,7 @@ export const projects: Project[] = [
     liveUrl: { subdomain: "swirl" },
     deployed: true,
     deploymentNote:
-      "The scrapers and database run on my laptop. The public page is a static build that gets pushed to Cloudflare after each scrape and at midnight.",
+      "The scrapers and database run on a home server. The public page is a static build that gets pushed to Cloudflare after each scrape and at midnight.",
     githubUrl: "https://github.com/parthivkurup/swirl",
     lastUpdated: "2026-11-03",
     featured: true,
@@ -76,7 +76,7 @@ export const projects: Project[] = [
       {
         title: "Notes",
         bullets: [
-          "The scrapers, extraction and nightly jobs run on my laptop through launchd, with Postgres in Docker.",
+          "The scrapers, extraction and nightly jobs run on a home Ubuntu server on systemd timers, with Postgres alongside them.",
           "The GitHub repo is a cleaned-up copy. The Instagram scraper isn't in it and the holdout captions are left out.",
           "Store pages and menu prices aren't built yet. Deals came first.",
         ],
