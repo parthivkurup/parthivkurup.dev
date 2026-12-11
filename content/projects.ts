@@ -140,7 +140,7 @@ export const projects: Project[] = [
       {
         src: "/projects/credit-default/shap_beeswarm.png",
         alt: "SHAP summary plot of the top 15 features in the LightGBM model",
-        caption: "What drives the LightGBM model. Income, FICO and loan amount matter most.",
+        caption: "What drives the LightGBM model. FICO and income matter most, roughly equally, then loan amount.",
       },
     ],
   },
