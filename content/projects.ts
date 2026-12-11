@@ -101,7 +101,7 @@ export const projects: Project[] = [
     features: [
       "A logistic regression and a LightGBM model, both compared against Lending Club's sub-grades on the same out-of-time split.",
       "Profit worked out from what borrowers actually repaid, after collection fees and Lending Club's 1% servicing fee, not just from AUC.",
-      "Bootstrap intervals on every profit comparison, so a gap only counts if it isn't noise.",
+      "Bootstrap intervals on the profit comparisons, so a gap only counts if it isn't noise.",
       "Calibrated probabilities, SHAP explanations for the model overall and for single loans, and label-free drift checks.",
       "The final test run refuses to run twice, and I wrote down what I expected it to show before running it.",
     ],
@@ -116,7 +116,7 @@ export const projects: Project[] = [
         title: "What didn't go to plan",
         bullets: [
           "Both models under-predict 2015 defaults by about 1.1 points. 2015 loans went bad more often, and none of the drift checks on the inputs saw it coming. I predicted the 1.1 points before opening the test set.",
-          "Maximising total profit just says lend to almost everyone, because nearly every loan was profitable at Lending Club's prices. Profit per dollar lent, which peaks at about 50% approval, turned out to be the useful measure.",
+          "Maximising total profit just says lend to almost everyone, because nearly every loan was profitable at Lending Club's prices. Profit per dollar lent, which peaks at about 50% approval for both models, turned out to be the useful measure.",
           "Every loan in the data was already approved by Lending Club, so I can't say anything about the people they turned away.",
         ],
       },
@@ -128,9 +128,14 @@ export const projects: Project[] = [
         caption: "Predicted vs actual default rate on 2015 loans. Both models come in about 1.1 points low.",
       },
       {
-        src: "/projects/credit-default/business_val.png",
-        alt: "Net profit and default rate against approval rate for grades, logistic regression and LightGBM",
-        caption: "Profit and default rate by approval rate on 2014 loans, for grades and both models.",
+        src: "/projects/credit-default/profit.png",
+        alt: "Net profit against share of loans approved for Lending Club grades, logistic regression and LightGBM",
+        caption: "Net profit at each approval rate on 2014 loans. Both models beat the grades until everyone is approved.",
+      },
+      {
+        src: "/projects/credit-default/default_rate.png",
+        alt: "Default rate of approved loans against share of loans approved for grades and both models",
+        caption: "Default rate of the approved loans on 2014 loans. LightGBM picks the safest loans at every volume.",
       },
       {
         src: "/projects/credit-default/shap_beeswarm.png",
