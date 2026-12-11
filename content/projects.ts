@@ -83,4 +83,60 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    id: "credit-default",
+    name: "Lending Club default model",
+    description:
+      "Predicts which Lending Club loans go bad. On 2015 loans it ranks risk better than Lending Club's own grades and makes about 14% more profit at the same approval rate.",
+    category: "AI & Machine Learning",
+    technologies: ["Python", "LightGBM", "scikit-learn", "SHAP", "Optuna", "DuckDB", "pandas"],
+    status: "completed",
+    githubUrl: "https://github.com/parthivkurup/credit-default",
+    lastUpdated: "2026-12-11",
+    featured: true,
+    overview: [
+      "Lending Club grades every loan from A1 to G5, and the interest rate comes from that grade. I wanted to see if a model built only from the application could beat the grades, measured by AUC and by the money the loans actually made.",
+      "I trained on 2012-13 loans, tuned on 2014, and didn't touch 2015 until the very end. On 2015 the LightGBM model gets an AUC of 0.688 against 0.679 for Lending Club's sub-grades. Approving the same number of loans, it makes $132.1M against $115.8M approving by grade, about 14% more.",
+    ],
+    features: [
+      "A logistic regression and a LightGBM model, both compared against Lending Club's sub-grades on the same out-of-time split.",
+      "Profit worked out from what borrowers actually repaid, after collection fees and Lending Club's 1% servicing fee, not just from AUC.",
+      "Bootstrap intervals on every profit comparison, so a gap only counts if it isn't noise.",
+      "Calibrated probabilities, SHAP explanations for the model overall and for single loans, and label-free drift checks.",
+      "The final test run refuses to run twice, and I wrote down what I expected it to show before running it.",
+    ],
+    sections: [
+      {
+        title: "Worse AUC, more profit",
+        body: [
+          "The logistic model actually loses to the sub-grades on 2015 AUC (0.676 vs 0.679), and its approved loans default slightly more often. It still makes $12.7M more at 50% approval. AUC only scores how loans are ranked by risk. Profit also depends on the interest rate, and the model picks up loans that pay more than their real risk deserves. That's what convinced me AUC alone was the wrong goal.",
+        ],
+      },
+      {
+        title: "What didn't go to plan",
+        bullets: [
+          "Both models under-predict 2015 defaults by about 1.1 points. 2015 loans went bad more often, and none of the drift checks on the inputs saw it coming. I predicted the 1.1 points before opening the test set.",
+          "Maximising total profit just says lend to almost everyone, because nearly every loan was profitable at Lending Club's prices. Profit per dollar lent, which peaks at about 50% approval, turned out to be the useful measure.",
+          "Every loan in the data was already approved by Lending Club, so I can't say anything about the people they turned away.",
+        ],
+      },
+    ],
+    screenshots: [
+      {
+        src: "/projects/credit-default/calibration_test.png",
+        alt: "Reliability curves for both models on 2015 loans, sitting slightly above the diagonal",
+        caption: "Predicted vs actual default rate on 2015 loans. Both models come in about 1.1 points low.",
+      },
+      {
+        src: "/projects/credit-default/business_val.png",
+        alt: "Net profit and default rate against approval rate for grades, logistic regression and LightGBM",
+        caption: "Profit and default rate by approval rate on 2014 loans, for grades and both models.",
+      },
+      {
+        src: "/projects/credit-default/shap_beeswarm.png",
+        alt: "SHAP summary plot of the top 15 features in the LightGBM model",
+        caption: "What drives the LightGBM model. Income, FICO and loan amount matter most.",
+      },
+    ],
+  },
 ];
