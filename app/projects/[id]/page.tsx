@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: Props) {
           ) : null}
 
           {p.screenshots?.length ? (
-            <Block title="Screenshots">
+            <Block title="Figures">
               <div className="grid gap-4">
                 {p.screenshots.map((s) => (
                   <figure key={s.src} className="overflow-hidden rounded-lg border border-line">
